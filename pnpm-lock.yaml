@@ -183,6 +183,9 @@ settings:
 
 catalogs:
   default:
+    '@ag-grid-community/locale':
+      specifier: 37.0.0
+      version: 37.0.0
     '@base-ui/react':
       specifier: 1.9.0
       version: 1.9.0
@@ -744,6 +747,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@ag-grid-community/locale':
+        specifier: 'catalog:'
+        version: 37.0.0
       '@repo/api-client':
         specifier: workspace:*
         version: link:../../libs/shared/api-client
@@ -944,6 +950,9 @@ importers:
         version: 24.2.1(nx@24.2.1(@swc-node/register@1.12.1(@swc/core@1.16.22(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@7.2.0)(typescript@6.0.3))(@swc/core@1.16.22(@swc/helpers@0.5.24))(typescript@6.0.3))
 
 packages:
+
+  '@ag-grid-community/locale@37.0.0':
+    resolution: {integrity: sha512-qXvgGief+azenHjqyG+3MxRiQoYdtVfS+UE90NNoogoHJnhBfZToodoFi/sizinscySvnNZ14SUEannsOSWLOQ==}
 
   '@angular-devkit/core@22.2.6':
     resolution: {integrity: sha512-OtFUe9fLXpHsqO6gCSbTWIaTO64MCrESRVigs9SAW4EzIagCAhgB0Y8GflTjmKGLvJjilBFJFd0JSIzNxLyifA==}
@@ -10086,6 +10095,8 @@ packages:
     resolution: {integrity: sha512-oEGMDB6pOP2S6OwRR4PdVv610zrjnA3Bh+JnSG12fYJlBKjtNAoEb5fSUoCOOINlH96I2fU38/A2UpRKs67xYQ==}
 
 snapshots:
+
+  '@ag-grid-community/locale@37.0.0': {}
 
   '@angular-devkit/core@22.2.6(chokidar@5.0.0)':
     dependencies:
