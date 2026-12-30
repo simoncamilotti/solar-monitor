@@ -14,7 +14,7 @@ L'architecture est décrite dans [docs/architecture.md](docs/architecture.md).
 
 | Couche    | Technologies                                                                                        |
 | --------- | --------------------------------------------------------------------------------------------------- |
-| Monorepo  | Nx 23, pnpm, TypeScript 6                                                                           |
+| Monorepo  | Nx 24, pnpm, TypeScript 6                                                                           |
 | API       | NestJS 12, Prisma 7, PostgreSQL 17, Zod 4                                                           |
 | Web       | React 19, Vite 8, TanStack Router et Query, Tailwind CSS 4, shadcn (Base UI), ECharts 6, ag-grid 35 |
 | Auth      | OIDC (Keycloak) — `oidc-client-ts` côté web, `jose` côté API                                        |

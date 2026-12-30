@@ -1,3 +1,4 @@
+import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
@@ -24,6 +25,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     runtimeConfig(),
+    nxReadySignal(),
   ],
   build: {
     outDir: './dist',
