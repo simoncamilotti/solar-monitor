@@ -1,7 +1,7 @@
 import { themeQuartz } from 'ag-grid-community';
 
 const defaultTheme = {
-  fontFamily: 'Inter, sans-serif',
+  fontFamily: "'Inter Variable', sans-serif",
   fontSize: 13,
   headerFontSize: 12,
   headerFontWeight: 500,

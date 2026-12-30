@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@ag-grid-community/locale": "catalog:",
+    "@fontsource-variable/inter": "catalog:",
     "@repo/api-client": "workspace:*",
     "@repo/contracts": "workspace:*",
     "@repo/ui": "workspace:*",

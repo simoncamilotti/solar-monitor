@@ -201,6 +201,9 @@ catalogs:
     '@fontsource-variable/geist':
       specifier: 6.0.1
       version: 6.0.1
+    '@fontsource-variable/inter':
+      specifier: 6.0.1
+      version: 6.0.1
     '@nestjs/axios':
       specifier: 12.0.2
       version: 12.0.2
@@ -750,6 +753,9 @@ importers:
       '@ag-grid-community/locale':
         specifier: 'catalog:'
         version: 37.0.0
+      '@fontsource-variable/inter':
+        specifier: 'catalog:'
+        version: 6.0.1
       '@repo/api-client':
         specifier: workspace:*
         version: link:../../libs/shared/api-client
@@ -1943,6 +1949,9 @@ packages:
 
   '@fontsource-variable/geist@6.0.1':
     resolution: {integrity: sha512-4/ativG71vj54y7bqfHT6PvSzTmKAIQSg8h9ESi0PeSIdCzwrlrcGW/H9P3yE9UkJ3V1ef6U5XSqrZyKzYzgYw==}
+
+  '@fontsource-variable/inter@6.0.1':
+    resolution: {integrity: sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==}
 
   '@grpc/grpc-js@1.14.5':
     resolution: {integrity: sha512-7VZM+SVdEcUUqSQeNI3zM8Qs/BhQKZndPo2h5VkYkAM8Iz0wJIa8mKV5ekQGqG8UUsnkQ0NMxIxwkIHYvj0qOw==}
@@ -11256,6 +11265,8 @@ snapshots:
   '@floating-ui/utils@0.2.12': {}
 
   '@fontsource-variable/geist@6.0.1': {}
+
+  '@fontsource-variable/inter@6.0.1': {}
 
   '@grpc/grpc-js@1.14.5':
     dependencies:

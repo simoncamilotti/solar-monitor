@@ -24,4 +24,23 @@ test.describe('Home page', () => {
     await expect(nav).toBeVisible();
     await expect(nav.locator('a[href="/"]')).toBeVisible();
   });
+
+  test('should load everything from the application, fonts included', async ({ page }) => {
+    const hosts = new Set<string>();
+    page.on('request', (request) => {
+      if (request.url().startsWith('http')) {
+        hosts.add(new URL(request.url()).hostname);
+      }
+    });
+    await page.goto('/history');
+    await expect(page.locator('.ag-paging-panel')).toBeVisible();
+
+    expect([...hosts]).toEqual(['localhost']);
+    const loaded = await page.evaluate(() =>
+      [...document.fonts].some(
+        (font) => font.family.includes('Inter Variable') && font.status === 'loaded',
+      ),
+    );
+    expect(loaded).toBe(true);
+  });
 });
