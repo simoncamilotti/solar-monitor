@@ -163,10 +163,9 @@
     flex-direction: row-reverse;
   }
 
+  /* AG Grid sets the display of its cells outside any layer, so flexbox has no effect here. */
   .solar-numeric-cell {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
+    text-align: right;
   }
 }
 
