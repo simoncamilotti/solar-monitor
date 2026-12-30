@@ -5,7 +5,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@repo/ui/components/select';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { Check, Download, FileText, X } from 'lucide-react';
 import { type FunctionComponent, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

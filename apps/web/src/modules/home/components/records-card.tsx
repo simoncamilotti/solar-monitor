@@ -1,6 +1,6 @@
 import { format, parseISO } from 'date-fns';
 import { enUS, fr } from 'date-fns/locale';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import type { LucideIcon } from 'lucide-react';
 import { CalendarDays, Flame, ShieldCheck, SolarPanel, Sun, Trophy } from 'lucide-react';
 import type { FunctionComponent } from 'react';
