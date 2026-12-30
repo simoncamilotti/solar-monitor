@@ -30,6 +30,12 @@ test.describe('History page', () => {
     await expect(page.locator('main')).toContainText('6 enregistrements');
   });
 
+  test('should align the numbers with their headers', async ({ page }) => {
+    await page.goto('/history');
+    const cells = page.locator('.solar-numeric-cell');
+    await expect(cells.first()).toHaveCSS('text-align', 'right');
+  });
+
   test('should open export modal on button click', async ({ page }) => {
     await page.goto('/history');
     const exportButton = page.locator('button', { hasText: 'Exporter' });
