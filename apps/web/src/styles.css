@@ -1,12 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import '@repo/ui/globals.css';
+@import '@fontsource-variable/inter';
 
 /* Tailwind classes used by the application. */
 @source './';
 
 /* Solar-monitor keeps its own palette, font and radius scale over the @repo/ui defaults. */
 @theme inline {
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
   --radius-sm: 0.25rem;
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
