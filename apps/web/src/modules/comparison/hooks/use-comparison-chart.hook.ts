@@ -28,7 +28,9 @@ export const useComparisonChart = (
     const language = i18n.language;
     // Percentages keep their unit; energies share the unit of the largest value drawn.
     const scale: EnergyScale | null =
-      getMetricUnit(filters.metric) === '%' ? null : energyScale(series.flatMap((s) => s.values).filter((v): v is number => v !== null));
+      getMetricUnit(filters.metric) === '%'
+        ? null
+        : energyScale(series.flatMap((s) => s.values).filter((v): v is number => v !== null));
     const unit = scale?.unit ?? '%';
     const formatValue = (value: number) =>
       scale ? formatScaled(value, scale, language) : `${formatNumber(value, language)}\u00a0%`;
