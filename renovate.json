@@ -1,5 +1,30 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>simoncamilotti/renovate-config"],
-  "mode": "full"
+  "mode": "full",
+  "packageRules": [
+    {
+      "description": "OpenTelemetry stays on the 2.x / 0.22x generation: with 3.x / 0.30x, @prisma/instrumentation 7 sends no span any more, without any error.",
+      "matchPackageNames": ["/^@opentelemetry\\//"],
+      "allowedVersions": "<3.0.0"
+    },
+    {
+      "matchPackageNames": [
+        "@opentelemetry/exporter-metrics-otlp-http",
+        "@opentelemetry/exporter-trace-otlp-http",
+        "@opentelemetry/instrumentation",
+        "@opentelemetry/instrumentation-http",
+        "@opentelemetry/sdk-node"
+      ],
+      "allowedVersions": "<0.300.0"
+    },
+    {
+      "matchPackageNames": ["@opentelemetry/instrumentation-pg"],
+      "allowedVersions": "<0.77.0"
+    },
+    {
+      "matchPackageNames": ["@opentelemetry/instrumentation-pino"],
+      "allowedVersions": "<0.70.0"
+    }
+  ]
 }
