@@ -1,5 +1,5 @@
 import { parseISO } from 'date-fns';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import type { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
 

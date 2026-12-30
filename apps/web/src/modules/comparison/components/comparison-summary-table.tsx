@@ -1,5 +1,5 @@
 import { format, parseISO } from 'date-fns';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { type FunctionComponent, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -91,13 +91,9 @@ export const ComparisonSummaryTable: FunctionComponent<ComparisonSummaryTablePro
                       {s?.label}
                     </span>
                   </th>
+                  <td className="text-right tabular-nums py-2 px-4">{value(summary.total)}</td>
                   <td className="text-right tabular-nums py-2 px-4">
-                    {value(summary.total)}
-                  </td>
-                  <td className="text-right tabular-nums py-2 px-4">
-                    {summary.dailyAverage === null
-                      ? '—'
-                      : value(summary.dailyAverage)}
+                    {summary.dailyAverage === null ? '—' : value(summary.dailyAverage)}
                   </td>
                   <td className="text-right tabular-nums py-2 px-4">
                     {summary.bestDay
@@ -105,9 +101,7 @@ export const ComparisonSummaryTable: FunctionComponent<ComparisonSummaryTablePro
                       : '—'}
                   </td>
                   <td className="text-right tabular-nums py-2 pl-4">
-                    {summary.change === null
-                      ? '—'
-                      : `${signed(summary.change)}\u00a0${changeUnit}`}
+                    {summary.change === null ? '—' : `${signed(summary.change)}\u00a0${changeUnit}`}
                   </td>
                 </tr>
               );

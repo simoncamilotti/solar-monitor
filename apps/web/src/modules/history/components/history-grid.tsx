@@ -1,5 +1,5 @@
 import { AgGridReact } from 'ag-grid-react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import type { FunctionComponent } from 'react';
 
 import type { LifetimeDay } from '@repo/contracts';

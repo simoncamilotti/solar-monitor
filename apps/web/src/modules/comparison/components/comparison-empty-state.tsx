@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { GitCompare } from 'lucide-react';
 import { type FunctionComponent, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
