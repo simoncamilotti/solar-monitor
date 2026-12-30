@@ -21,7 +21,7 @@ export const server = setupServer(
 configureApiClient({ baseUrl: 'http://api.test' });
 
 beforeAll(async () => {
-  server.listen({ onUnhandledRequest: 'error' });
+  server.listen({ onUnhandledFrame: 'error' });
   // French in tests: jsdom's navigator.language is `en`.
   await i18n.changeLanguage('fr');
 });
