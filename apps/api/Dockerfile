@@ -11,7 +11,8 @@ RUN corepack enable
 COPY pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm fetch
 COPY . .
-RUN pnpm install --offline --frozen-lockfile
+# --prefer-offline: the supply-chain check of pnpm needs registry metadata that `pnpm fetch` does not keep.
+RUN pnpm install --prefer-offline --frozen-lockfile
 RUN pnpm exec nx build api
 # Only the production dependencies of the API and of its libs.
 RUN pnpm --filter @repo/api deploy --legacy --prod /out
