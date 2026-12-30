@@ -10,6 +10,8 @@ export interface StartApiOptions {
   audience: string;
   webUrl: string;
   timeoutMs: number;
+  /** Extra environment variables. */
+  env?: Record<string, string>;
 }
 
 export interface RunningApi {
@@ -51,6 +53,7 @@ export async function startApi(options: StartApiOptions): Promise<RunningApi> {
         ENPHASE_API_KEY: 'e2e',
         ENPHASE_REDIRECT_URI: `http://localhost:${options.port}/api/enphase/callback`,
         ENPHASE_TOKEN_ENCRYPTION_KEY: '0'.repeat(64),
+        ...options.env,
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     },

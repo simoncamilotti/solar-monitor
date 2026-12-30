@@ -49,6 +49,8 @@ OIDC ; pas de données par utilisateur ni de rôles. N'en introduire que sur dem
 - `minimumReleaseAge` : une version publiée depuis moins de 3 jours est refusée. Choisir la
   précédente, ne pas désactiver le réglage.
 - Un paquet avec script d'installation doit figurer dans `allowBuilds`.
+- OpenTelemetry reste en 2.x / 0.22x (`renovate.json`) : avec la 3.x, `@prisma/instrumentation` 7
+  n'envoie plus aucune trace, sans erreur. `apps/api-e2e/src/tracing.e2e.ts` le vérifie.
 - L'image de l'API est un `pnpm deploy --prod` de `@repo/api`, buildé par SWC sans vérification
   de types : une dépendance d'exécution absente de `apps/api/package.json` n'échoue qu'au
   démarrage du conteneur. Après un changement de dépendance, construire l'image et la démarrer.
