@@ -27,7 +27,7 @@ describe('tracing', () => {
         response.setHeader('Content-Type', 'application/json').end('{}');
       });
     });
-    await new Promise<void>((resolve) => collector.listen(0, 'localhost', resolve));
+    await new Promise<void>((resolve) => collector.listen(0, '127.0.0.1', resolve));
 
     const env = readE2eEnv();
     api = await startApi({
@@ -39,7 +39,7 @@ describe('tracing', () => {
       webUrl: 'http://localhost',
       timeoutMs: env.E2E_API_TIMEOUT_MS,
       env: {
-        OTEL_EXPORTER_OTLP_ENDPOINT: `http://localhost:${(collector.address() as AddressInfo).port}`,
+        OTEL_EXPORTER_OTLP_ENDPOINT: `http://127.0.0.1:${(collector.address() as AddressInfo).port}`,
         OTEL_BSP_SCHEDULE_DELAY: '200',
       },
     });
