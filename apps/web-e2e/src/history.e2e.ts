@@ -36,6 +36,15 @@ test.describe('History page', () => {
     await expect(cells.first()).toHaveCSS('text-align', 'right');
   });
 
+  test('should show the grid in the language of the application', async ({ page }) => {
+    await page.goto('/history');
+    const pagination = page.locator('.ag-paging-panel');
+    await expect(pagination).toContainText('Taille de la Page');
+
+    await page.locator('aside button').filter({ hasText: /^En$/ }).click();
+    await expect(pagination).toContainText('Page Size');
+  });
+
   test('should open export modal on button click', async ({ page }) => {
     await page.goto('/history');
     const exportButton = page.locator('button', { hasText: 'Exporter' });

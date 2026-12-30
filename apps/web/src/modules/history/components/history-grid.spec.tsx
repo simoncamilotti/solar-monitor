@@ -4,8 +4,9 @@ import type { LifetimeDay } from '@repo/contracts';
 
 import { HistoryGrid } from './history-grid.js';
 
+const i18n = vi.hoisted(() => ({ language: 'fr' }));
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'fr' } }),
+  useTranslation: () => ({ t: (key: string) => key, i18n }),
 }));
 
 vi.mock('../../layout/hooks/use-theme.hook.js', () => ({
@@ -14,7 +15,9 @@ vi.mock('../../layout/hooks/use-theme.hook.js', () => ({
 
 vi.mock('ag-grid-react', () => ({
   AgGridReact: (props: Record<string, unknown>) => (
-    <div data-testid="ag-grid" data-row-count={(props.rowData as unknown[])?.length} />
+    <div data-testid="ag-grid" data-row-count={(props.rowData as unknown[])?.length}>
+      {(props.localeText as Record<string, string>)['pageSizeSelectorLabel']}
+    </div>
   ),
 }));
 
@@ -53,5 +56,15 @@ describe('HistoryGrid', () => {
     render(<HistoryGrid data={mockData} />);
 
     expect(screen.getByTestId('ag-grid').getAttribute('data-row-count')).toBe('1');
+  });
+
+  it('should give the grid its texts in the language of the application', () => {
+    i18n.language = 'fr';
+    const { rerender } = render(<HistoryGrid data={mockData} />);
+    expect(screen.getByTestId('ag-grid').textContent).toBe('Taille de la Page :');
+
+    i18n.language = 'en-GB';
+    rerender(<HistoryGrid data={mockData} />);
+    expect(screen.getByTestId('ag-grid').textContent).toBe('Page Size:');
   });
 });

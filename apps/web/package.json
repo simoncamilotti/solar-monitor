@@ -11,6 +11,7 @@
     ]
   },
   "dependencies": {
+    "@ag-grid-community/locale": "catalog:",
     "@repo/api-client": "workspace:*",
     "@repo/contracts": "workspace:*",
     "@repo/ui": "workspace:*",
